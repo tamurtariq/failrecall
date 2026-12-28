@@ -1,0 +1,350 @@
+[
+  {
+    "round": 1,
+    "agent": "claude",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 11797,
+    "output": 1183,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1183,
+      "cache_creation_input_tokens": 11146,
+      "cache_read_input_tokens": 649
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "claude",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 7846,
+    "output": 1118,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1118,
+      "cache_creation_input_tokens": 7195,
+      "cache_read_input_tokens": 649
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "claude",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 8202,
+    "output": 1203,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1203,
+      "cache_creation_input_tokens": 7551,
+      "cache_read_input_tokens": 649
+    },
+    "names": 12,
+    "messages": 18,
+    "complete": 4,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "claude",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 8206,
+    "output": 1242,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1242,
+      "cache_creation_input_tokens": 7555,
+      "cache_read_input_tokens": 649
+    },
+    "names": 12,
+    "messages": 19,
+    "complete": 5,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "claude",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 7846,
+    "output": 473,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 473,
+      "cache_creation_input_tokens": 7195,
+      "cache_read_input_tokens": 649
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "claude",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 11789,
+    "output": 775,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 775,
+      "cache_creation_input_tokens": 11138,
+      "cache_read_input_tokens": 649
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "codex",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 19645,
+    "output": 271,
+    "usage": {
+      "input_tokens": 19645,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 271,
+      "reasoning_output_tokens": 11
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "codex",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 16650,
+    "output": 283,
+    "usage": {
+      "input_tokens": 16650,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 283,
+      "reasoning_output_tokens": 23
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "codex",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 16890,
+    "output": 342,
+    "usage": {
+      "input_tokens": 16890,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 342,
+      "reasoning_output_tokens": 123
+    },
+    "names": 14,
+    "messages": 20,
+    "complete": 6,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "codex",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 16842,
+    "output": 304,
+    "usage": {
+      "input_tokens": 16842,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 304,
+      "reasoning_output_tokens": 85
+    },
+    "names": 14,
+    "messages": 20,
+    "complete": 6,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "codex",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 16696,
+    "output": 258,
+    "usage": {
+      "input_tokens": 16696,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 258,
+      "reasoning_output_tokens": 26
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "codex",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 19645,
+    "output": 267,
+    "usage": {
+      "input_tokens": 19645,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 267,
+      "reasoning_output_tokens": 7
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "opencode",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 5822,
+    "output": 242,
+    "usage": {
+      "input": 5822,
+      "output": 242,
+      "reasoning": 196,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 21,
+    "messages": 24,
+    "complete": 9,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "opencode",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 3013,
+    "output": 189,
+    "usage": {
+      "input": 3013,
+      "output": 189,
+      "reasoning": 232,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 13,
+    "messages": 20,
+    "complete": 6,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 1,
+    "agent": "opencode",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 2819,
+    "output": 285,
+    "usage": {
+      "input": 2819,
+      "output": 285,
+      "reasoning": 305,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "opencode",
+    "mode": "failrecall",
+    "prompt_o200k": 1024,
+    "input": 2819,
+    "output": 243,
+    "usage": {
+      "input": 2819,
+      "output": 243,
+      "reasoning": 339,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 21,
+    "messages": 24,
+    "complete": 9,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "opencode",
+    "mode": "rtk",
+    "prompt_o200k": 1220,
+    "input": 3017,
+    "output": 191,
+    "usage": {
+      "input": 3017,
+      "output": 191,
+      "reasoning": 259,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 13,
+    "messages": 20,
+    "complete": 6,
+    "expected_but_not_visible": 0
+  },
+  {
+    "round": 2,
+    "agent": "opencode",
+    "mode": "raw",
+    "prompt_o200k": 4023,
+    "input": 5818,
+    "output": 260,
+    "usage": {
+      "input": 5818,
+      "output": 260,
+      "reasoning": 110,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "names": 21,
+    "messages": 27,
+    "complete": 12,
+    "expected_but_not_visible": 0
+  }
+]

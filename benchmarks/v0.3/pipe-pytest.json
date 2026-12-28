@@ -1,0 +1,79 @@
+{
+  "encoding": "o200k_base",
+  "summary": {
+    "raw_tokens": 1004,
+    "filtered_tokens": 484,
+    "tokens_saved": 520,
+    "savings_percent": 51.79,
+    "cases": 4,
+    "passed": 3,
+    "tests_kept": 7,
+    "tests_total": 7,
+    "diagnostics_kept": 8,
+    "diagnostics_total": 9,
+    "exit_codes_compared": 0,
+    "exit_mismatches": 0,
+    "raw_bytes": 4650,
+    "filtered_bytes": 1784
+  },
+  "results": [
+    {
+      "name": "pytest/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1317,
+      "filtered_bytes": 953,
+      "raw_tokens": 235,
+      "filtered_tokens": 259,
+      "passed": true
+    },
+    {
+      "name": "pytest/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 2117,
+      "filtered_bytes": 297,
+      "raw_tokens": 587,
+      "filtered_tokens": 76,
+      "passed": true
+    },
+    {
+      "name": "pytest/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "storage quota exceeded"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 619,
+      "filtered_bytes": 264,
+      "raw_tokens": 89,
+      "filtered_tokens": 73,
+      "passed": false
+    },
+    {
+      "name": "pytest/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 597,
+      "filtered_bytes": 270,
+      "raw_tokens": 93,
+      "filtered_tokens": 76,
+      "passed": true
+    }
+  ]
+}

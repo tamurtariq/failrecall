@@ -10,6 +10,8 @@ Use Python 3.11 or newer, Node 24 and Go 1.22 or newer. Run in a fresh virtual e
 python -m pip install ".[tokens]" pytest==8.4.2
 python -m unittest discover -v
 python tests/contract.py
+failrecall bench --compress --tokens
+failrecall bench --tokens --wrapper failrecall run --
 ~~~
 
 The contract checks require raw controls to contain the declared evidence and a lossy filter to trigger exit 1. Invalid input must return 2. A new fixture should exercise a distinct failure mode. Update the expected counts with an explanation and include a test that would catch the regression.

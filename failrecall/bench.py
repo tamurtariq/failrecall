@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 
 from .fixtures import Case, SCENARIOS, make_case
+from .compress import compress
 from .scoring import Result, score
 
 
@@ -19,7 +20,7 @@ def execute(argv: tuple[str, ...], folder: Path, data: bytes | None = None) -> t
 
 
 def trial(case: Case, tail: int | None, reader: tuple[str, ...],
-          wrapper: tuple[str, ...], encoding=None) -> Result:
+          wrapper: tuple[str, ...], encoding=None, compact=False) -> Result:
     with tempfile.TemporaryDirectory(prefix="failrecall-") as tmp:
         cwd = Path(tmp)
         (cwd / case.file).write_text(case.source, encoding="utf-8")
@@ -30,11 +31,13 @@ def trial(case: Case, tail: int | None, reader: tuple[str, ...],
             raise ValueError(f"{case.name}: control unexpectedly passed")
         # Reject broken tools, missing dependencies and changed report formats first.
         control = score(case.name, raw, raw, case.expected, code, code,
-                        encoding=encoding if not (reader or wrapper or tail) else None)
+                        encoding=encoding if not (reader or wrapper or tail or compact) else None)
         if wrapper:
             candidate, new_code = execute(wrapper + case.command, cwd)
             return score(case.name, raw, candidate, case.expected, code, new_code, encoding=encoding)
-        if reader:
+        if compact:
+            candidate = compress(raw)
+        elif reader:
             candidate, filter_code = execute(reader, cwd, raw)
             if filter_code != 0:
                 raise ValueError(f"{case.name}: stdin filter exited {filter_code}")
@@ -55,8 +58,8 @@ def resolve_command(argv: list[str] | None) -> tuple[str, ...]:
     return (str(Path(binary).absolute()), *argv[1:])
 
 
-def bench(runners, tail=None, reader=None, wrapper=None, encoding=None):
+def bench(runners, tail=None, reader=None, wrapper=None, encoding=None, *, compact=False):
     reader = resolve_command(reader)
     wrapper = resolve_command(wrapper)
-    return [trial(make_case(runner, kind), tail, reader, wrapper, encoding)
+    return [trial(make_case(runner, kind), tail, reader, wrapper, encoding, compact)
             for runner in runners for kind in SCENARIOS]
