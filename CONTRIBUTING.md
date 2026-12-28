@@ -16,6 +16,6 @@ The contract checks require raw controls to contain the declared evidence and a 
 
 ## Merge policy
 
-Main accepts squash merges through pull requests only. Update your branch with main, resolve review threads and obtain approval from an eligible reviewer. A new reviewable push dismisses stale approvals. Changes to ownership, automation or packaging need code owner review. The mandatory **FailRecall CI** job depends on passing Linux and Windows runs. Neither the repository owner nor a bot has a configured bypass. Authors cannot approve their own changes.
+Main accepts squash merges through pull requests only. Update your branch with main, resolve review threads and obtain approval from an eligible reviewer. A new reviewable push dismisses stale approvals. Changes to ownership, automation or packaging need code owner review. The mandatory **FailRecall CI** job depends on passing Linux and Windows runs. Only @tamurtariq can use GitHub's review exception on a pull request, including for code owner review. This lets the sole maintainer merge their own work after the checks pass. The exception is tied to the account and can also be used on contributor PRs. It never permits a direct push, a failing or outdated check, an unresolved review thread, a force push or deletion of main.
 
 Tests from forks may require a maintainer to review and approve the workflow run. CI uses read-only repository access and never requires a model token or third-party log filter.
