@@ -68,8 +68,16 @@ def _pytest(lines):
 
 def _go(lines):
     pending = None
+    passed = 0
     for i, line in enumerate(lines):
+        if line is None:
+            continue
         start = re.fullmatch(r"=== RUN\s+(\S+)", line)
+        if start and i+1 < len(lines) and re.fullmatch(
+                r"--- PASS: " + re.escape(start[1]) + r" \([0-9.]+s\)", lines[i+1]):
+            lines[i] = lines[i+1] = pending = None
+            passed += 1
+            continue
         if line.startswith("==="):
             pending = (i, start[1]) if start else None
         fail = _GO_FAIL.fullmatch(line)
@@ -85,31 +93,51 @@ def _go(lines):
         elif line.startswith("FAIL\t"):
             lines[i] = re.sub(r"\t[0-9.]+s$", "", line)
     yield from (s for s in lines if s is not None)
+    if passed:
+        yield f"[{passed} passing tests omitted]\n"
 
 
 def _tap(lines):
-    in_stack = False
+    # Only fold a passing block with the exact standard metadata and no diagnostics.
+    skip = 0
+    stack_depth = None
     for i, line in enumerate(lines):
-        if not line.startswith("    "):
-            in_stack = line == "  stack: |-"
-        if line in ("TAP version 13", "  ---", "  ...", "  type: 'test'",
-                    "  failureType: 'testCodeFailure'", "  stack: |-"):
+        if i < skip:
             continue
-        if re.fullmatch(r"(?:# |  )duration_ms:? [\d.]+", line):
+        body = line.lstrip(" ")
+        depth = len(line) - len(body)
+        pad = " " * depth
+        if stack_depth is not None and depth <= stack_depth:
+            stack_depth = None
+        if body.startswith("# Subtest: ") and i+1 < len(lines):
+            name = body[11:]
+            if re.fullmatch(pad + r"not ok \d+ - " + re.escape(name), lines[i+1]):
+                continue
+            if (i+5 < len(lines) and re.fullmatch(pad + r"ok \d+ - " + re.escape(name), lines[i+1])
+                    and lines[i+2] == pad + "  ---"
+                    and re.fullmatch(pad + r"  duration_ms: [\d.]+", lines[i+3])
+                    and lines[i+4:i+6] == [pad + "  type: 'test'", pad + "  ..."]):
+                skip = i+6
+                continue
+        if depth % 4 == 2:
+            if body == "stack: |-":
+                stack_depth = depth
+                continue
+            if body in ("---", "...", "type: 'test'", "failureType: 'testCodeFailure'"):
+                continue
+            if re.fullmatch(r"duration_ms: [\d.]+", body):
+                continue
+        if line == "TAP version 13" or re.fullmatch(r"# duration_ms [\d.]+", line):
             continue
         if re.fullmatch(r"# (?:suites|cancelled|skipped|todo) 0", line):
             continue
-        if line.startswith("# Subtest: ") and i + 1 < len(lines):
-            if lines[i + 1].startswith("not ok ") and re.sub(
-                    r"^not ok \d+ - ", "", lines[i + 1]) == line[11:]:
-                continue
-        if not in_stack:
+        if stack_depth is None:
             yield line
             continue
-        if re.fullmatch(r"    (?:async )?[\w.<>]+ \(node:(?:internal/[\w./-]+|async_hooks):\d+:\d+\)", line):
+        if re.fullmatch(r"(?:async )?[\w.<>]+ \(node:(?:internal/[\w./-]+|async_hooks):\d+:\d+\)", body):
             continue
-        if line.startswith("    TestContext.<anonymous> (") and line.endswith(")"):
-            yield "  at " + line.partition("(")[2][:-1]
+        if body.startswith("TestContext.<anonymous> (") and body.endswith(")"):
+            yield " " * stack_depth + "at " + body.partition("(")[2][:-1]
             continue
         yield line
 

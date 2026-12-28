@@ -1,0 +1,149 @@
+[
+  {
+    "agent": "claude",
+    "mode": "raw",
+    "input": 22048,
+    "output": 259,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 259,
+      "cache_creation_input_tokens": 21397,
+      "cache_read_input_tokens": 649
+    },
+    "prompt_o200k": 10090,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  },
+  {
+    "agent": "claude",
+    "mode": "failrecall-run",
+    "input": 11917,
+    "output": 242,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 242,
+      "cache_creation_input_tokens": 11266,
+      "cache_read_input_tokens": 649
+    },
+    "prompt_o200k": 3726,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  },
+  {
+    "agent": "claude",
+    "mode": "rtk-native",
+    "input": 7500,
+    "output": 268,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 268,
+      "cache_creation_input_tokens": 6849,
+      "cache_read_input_tokens": 649
+    },
+    "prompt_o200k": 888,
+    "first_names_visible": 4,
+    "first_names_repeated": 4
+  },
+  {
+    "agent": "codex",
+    "mode": "failrecall-run",
+    "input": 19350,
+    "output": 131,
+    "usage": {
+      "input_tokens": 19350,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 131,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_o200k": 3726,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  },
+  {
+    "agent": "codex",
+    "mode": "rtk-native",
+    "input": 16508,
+    "output": 94,
+    "usage": {
+      "input_tokens": 16508,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 94,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_o200k": 888,
+    "first_names_visible": 4,
+    "first_names_repeated": 4
+  },
+  {
+    "agent": "codex",
+    "mode": "raw",
+    "input": 25714,
+    "output": 113,
+    "usage": {
+      "input_tokens": 25714,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 113,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_o200k": 10090,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  },
+  {
+    "agent": "opencode",
+    "mode": "rtk-native",
+    "input": 2681,
+    "output": 97,
+    "usage": {
+      "input": 2681,
+      "output": 97,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "prompt_o200k": 888,
+    "first_names_visible": 4,
+    "first_names_repeated": 4
+  },
+  {
+    "agent": "opencode",
+    "mode": "raw",
+    "input": 11889,
+    "output": 117,
+    "usage": {
+      "input": 11889,
+      "output": 117,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "prompt_o200k": 10090,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  },
+  {
+    "agent": "opencode",
+    "mode": "failrecall-run",
+    "input": 5523,
+    "output": 118,
+    "usage": {
+      "input": 5523,
+      "output": 118,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "prompt_o200k": 3726,
+    "first_names_visible": 6,
+    "first_names_repeated": 6
+  }
+]

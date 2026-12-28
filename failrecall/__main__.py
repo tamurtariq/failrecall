@@ -8,6 +8,7 @@ import sys
 from . import __version__
 from .bench import bench
 from .compress import compress, run
+from .integration import FILES, handle, integrate
 from .fixtures import RUNNERS, make_case
 from .scoring import Evidence, score, summarize
 
@@ -17,6 +18,11 @@ def parser():
         description="Compress failing test logs and check which evidence survives.")
     cli.add_argument("--version", action="version", version=__version__)
     commands = cli.add_subparsers(dest="command", required=True)
+    setup = commands.add_parser("integrate", help="manage project hooks in the current directory")
+    setup.add_argument("action", choices=("install", "status", "remove"))
+    setup.add_argument("agent", choices=FILES)
+    event = commands.add_parser("hook", help="read one agent event from stdin")
+    event.add_argument("agent", choices=FILES)
     safety = argparse.ArgumentParser(add_help=False)
     safety.add_argument("--keep", action="append", default=[], metavar="TEXT",
                         help="fall back to the original log if this text loses occurrences")
@@ -128,6 +134,15 @@ def parse_cli(argv):
 def main(argv=None):
     args = parse_cli(list(sys.argv[1:] if argv is None else argv))
     try:
+        if args.command == "integrate":
+            status = integrate(Path.cwd(), args.agent, args.action)
+            print(f"{args.agent}  {status}  {FILES[args.agent]}")
+            if args.action == "install":
+                print("Restart the agent with failrecall on PATH. Review pending project hooks and trust prompts.")
+            return 0
+        if args.command == "hook":
+            handle(args.agent)
+            return 0
         if args.command == "compress":
             raw = args.path.read_bytes() if args.path else sys.stdin.buffer.read()
             sys.stdout.buffer.write(compress(raw, args.keep))
