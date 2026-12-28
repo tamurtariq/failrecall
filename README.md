@@ -6,24 +6,27 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-356b98)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/License-MIT-298467)](LICENSE)
 
-FailRecall compares a full test log with what a filter or command wrapper returns. It lists the missing test names and diagnostic messages, checks exit codes when available, and can fail CI when evidence disappears. Run it locally with Python 3.11 or newer. The scorer has no runtime dependencies or model calls.
+FailRecall compares a full test log with what a filter or command wrapper returns. It measures token savings, lists missing test names and diagnostics, checks exit codes when available and can fail CI when evidence disappears. The base CLI runs on Python 3.11+ without dependencies or model calls.
 
-~~~text
-Case                 Tests   Details       Exit    Bytes kept   Result
-checkout               1/2       1/2       1->0         56.5%   LOSS
-  Missing tests      TestTax
-  Missing details    expected CAD
-~~~
+![FailRecall checks two summaries of the same Go log. The 82-token summary loses two tests. The 30-token summary keeps all four names and messages.](docs/demo.gif)
+
+In this recorded example, the same **108-token Go log** becomes an 82-token RTK summary or 30 tokens of name/message pairs. Only the pairs keep all eight required markers. The demo compares saved examples. FailRecall scores them and does not generate the summaries.
+
+[Direct agent tests](benchmarks/agents.md) · [Token benchmark](benchmarks/v0.2/README.md) · [Download the wheel](https://github.com/tamurtariq/failrecall/releases)
 
 ## Try the example
 
 ~~~shell
 git clone https://github.com/tamurtariq/failrecall.git
 cd failrecall
-python -m failrecall demo
+python -m pip install ".[tokens]"
+failrecall demo --case log --tokens
+failrecall demo --case pairs --tokens
 ~~~
 
-The demo deliberately hides one failing test and changes the exit code. Expect exit **1**. For a `failrecall` command on your PATH, run `python -m pip install .` in an active virtual environment.
+Run these individually in a virtual environment. The first example exits **1** for lost evidence. The second exits **0**. Without installing anything, try `python -m failrecall demo` for a changed exit code.
+
+Use `--tokens` for the o200k_base encoding or `--tokens cl100k_base` for an alternative. The optional tiktoken library downloads a vocabulary on first use. Log text stays local during counting. The percentages describe log text only. Each agent has its own tokenizer, instructions, tool overhead and caching.
 
 ## Check your own logs
 
@@ -45,14 +48,14 @@ Each suite runs in a temporary directory. Four cases per runner cover multiple f
 
 ~~~shell
 python -m failrecall bench --runner node
-python -m failrecall bench --tail 5
-python -m failrecall bench --json --filter rtk log
-python -m failrecall bench --runner go --json --wrapper rtk
+python -m failrecall bench --tail 5 --tokens
+python -m failrecall bench --tokens --json --filter rtk log
+python -m failrecall bench --runner go --tokens --json --wrapper rtk
 ~~~
 
 Put `--filter` or `--wrapper` last. Everything following it belongs to the external program. A filter receives the combined log on stdin. A wrapper runs the actual test command again, so FailRecall can compare exit codes. Use only trusted local commands. [Security notes](SECURITY.md).
 
-## What survived in a local run?
+## What survived in the original v0.1 run?
 
 | Mode | Cases intact | Test names kept | Diagnostics kept | Exit codes matched |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,6 +66,6 @@ Put `--filter` or `--wrapper` last. Everything following it belongs to the exter
 
 The Go wrapper preserved the exit code while losing the phrase `storage quota exceeded` in one case. The wrapper row covers only Go. [Inspect the JSON and reproduce the comparison](benchmarks/README.md).
 
-**Limits.** Matching is case-sensitive and literal with word boundaries around the marker. ANSI color and CRLF line endings are normalized. The tool cannot tell whether the surviving text is accurate, appears in the correct context or would help a model fix the bug. Byte counts measure output size. Token cost and model performance remain unmeasured.
+**Limits.** Matching is case-sensitive and literal with word boundaries around each marker. ANSI color and CRLF line endings are normalized for matching only. Surviving text can appear in the wrong context. Passing this check does not establish model accuracy or cost savings.
 
 [Contribute a failure case](CONTRIBUTING.md) · [Report an issue](https://github.com/tamurtariq/failrecall/issues/new/choose) · [MIT license](LICENSE)

@@ -19,7 +19,7 @@ def execute(argv: tuple[str, ...], folder: Path, data: bytes | None = None) -> t
 
 
 def trial(case: Case, tail: int | None, reader: tuple[str, ...],
-          wrapper: tuple[str, ...]) -> Result:
+          wrapper: tuple[str, ...], encoding=None) -> Result:
     with tempfile.TemporaryDirectory(prefix="failrecall-") as tmp:
         cwd = Path(tmp)
         (cwd / case.file).write_text(case.source, encoding="utf-8")
@@ -29,10 +29,11 @@ def trial(case: Case, tail: int | None, reader: tuple[str, ...],
         if code == 0:
             raise ValueError(f"{case.name}: control unexpectedly passed")
         # Reject broken tools, missing dependencies and changed report formats first.
-        control = score(case.name, raw, raw, case.expected, code, code)
+        control = score(case.name, raw, raw, case.expected, code, code,
+                        encoding=encoding if not (reader or wrapper or tail) else None)
         if wrapper:
             candidate, new_code = execute(wrapper + case.command, cwd)
-            return score(case.name, raw, candidate, case.expected, code, new_code)
+            return score(case.name, raw, candidate, case.expected, code, new_code, encoding=encoding)
         if reader:
             candidate, filter_code = execute(reader, cwd, raw)
             if filter_code != 0:
@@ -42,7 +43,7 @@ def trial(case: Case, tail: int | None, reader: tuple[str, ...],
         else:
             return control
         # A log reader's exit code says nothing about the underlying test command.
-        return score(case.name, raw, candidate, case.expected)
+        return score(case.name, raw, candidate, case.expected, encoding=encoding)
 
 
 def resolve_command(argv: list[str] | None) -> tuple[str, ...]:
@@ -54,8 +55,8 @@ def resolve_command(argv: list[str] | None) -> tuple[str, ...]:
     return (str(Path(binary).absolute()), *argv[1:])
 
 
-def bench(runners, tail=None, reader=None, wrapper=None):
+def bench(runners, tail=None, reader=None, wrapper=None, encoding=None):
     reader = resolve_command(reader)
     wrapper = resolve_command(wrapper)
-    return [trial(make_case(runner, kind), tail, reader, wrapper)
+    return [trial(make_case(runner, kind), tail, reader, wrapper, encoding)
             for runner in runners for kind in SCENARIOS]

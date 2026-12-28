@@ -4,12 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "failrecall"
-version = "0.1.0"
+version = "0.2.0"
 description = "Check whether filtered test logs preserve failure evidence and exit codes."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = []
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.9,<1"]
+
+[tool.setuptools.package-data]
+failrecall = ["go.json"]
 
 [project.scripts]
 failrecall = "failrecall.__main__:main"

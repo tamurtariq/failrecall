@@ -1,0 +1,81 @@
+{
+  "version": "0.2.0",
+  "mode": "wrapper",
+  "summary": {
+    "raw_tokens": 769,
+    "filtered_tokens": 303,
+    "tokens_saved": 466,
+    "savings_percent": 60.6,
+    "cases": 4,
+    "passed": 3,
+    "tests_kept": 7,
+    "tests_total": 7,
+    "diagnostics_kept": 8,
+    "diagnostics_total": 9,
+    "exit_codes_compared": 4,
+    "exit_mismatches": 0,
+    "raw_bytes": 2366,
+    "filtered_bytes": 912,
+    "encoding": "o200k_base"
+  },
+  "results": [
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 408,
+      "filtered_bytes": 353,
+      "raw_tokens": 130,
+      "filtered_tokens": 116,
+      "passed": true
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 1632,
+      "filtered_bytes": 180,
+      "raw_tokens": 543,
+      "filtered_tokens": 60,
+      "passed": true
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "storage quota exceeded"
+      ],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 152,
+      "filtered_bytes": 169,
+      "raw_tokens": 46,
+      "filtered_tokens": 61,
+      "passed": false
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 174,
+      "filtered_bytes": 210,
+      "raw_tokens": 50,
+      "filtered_tokens": 66,
+      "passed": true
+    }
+  ]
+}

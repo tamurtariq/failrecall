@@ -7,7 +7,7 @@ import sys
 
 from . import __version__
 from .bench import bench
-from .fixtures import RUNNERS
+from .fixtures import RUNNERS, make_case
 from .scoring import Evidence, score, summarize
 
 
@@ -18,7 +18,11 @@ def parser():
     commands = cli.add_subparsers(dest="command", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true", help="print a machine-readable report")
-    commands.add_parser("demo", parents=[common], help="show an example of a misleading summary")
+    common.add_argument("--tokens", nargs="?", const="o200k_base",
+                        choices=("o200k_base", "cl100k_base"),
+                        help="count log tokens with optional tiktoken (default o200k_base)")
+    demo = commands.add_parser("demo", parents=[common], help="check a recorded example")
+    demo.add_argument("--case", choices=("checkout", "log", "pairs"), default="checkout")
     files = commands.add_parser("compare", parents=[common], help="compare two saved logs")
     files.add_argument("raw", type=Path)
     files.add_argument("filtered", type=Path)
@@ -40,14 +44,19 @@ def parser():
 
 def evaluate(args):
     if args.command == "demo":
+        if args.case != "checkout":
+            data = json.loads(Path(__file__).with_name("go.json").read_bytes())
+            markers = make_case("go", "multiple").expected
+            return args.case, [score("go/multiple", data["raw"].encode(),
+                                     data[args.case].encode(), markers, encoding=args.tokens)]
         raw = b"FAIL TestCart: expected 4200 cents\nFAIL TestTax: expected CAD\n"
         filtered = b"FAIL TestCart: expected 4200 cents\n"
         expected = Evidence(("TestCart", "TestTax"), ("expected 4200 cents", "expected CAD"))
-        return "demo", [score("checkout", raw, filtered, expected, 1, 0)]
+        return "demo", [score("checkout", raw, filtered, expected, 1, 0, encoding=args.tokens)]
     if args.command == "compare":
         expected = Evidence(tuple(args.test), tuple(args.diagnostic))
         return "files", [score("saved logs", args.raw.read_bytes(), args.filtered.read_bytes(),
-                               expected, args.raw_exit, args.filtered_exit)]
+                               expected, args.raw_exit, args.filtered_exit, encoding=args.tokens)]
 
     if args.filter == [] or args.wrapper == []:
         raise ValueError("expected an executable and optional arguments")
@@ -57,16 +66,22 @@ def evaluate(args):
     mode = "wrapper" if args.wrapper else "filter" if args.filter else "control"
     if args.tail:
         mode = f"tail-{args.tail}"
-    return mode, bench(runners, args.tail, args.filter, args.wrapper)
+    return mode, bench(runners, args.tail, args.filter, args.wrapper, args.tokens)
 
 
-def report(mode, rows, as_json):
+def report(mode, rows, as_json, encoding=None):
     s = summarize(rows)
+    if encoding:
+        s["encoding"] = encoding
     if as_json:
         print(json.dumps({"version": __version__, "mode": mode, "summary": s,
                           "results": [row.export() for row in rows]}, indent=2))
         return
-    print(f"FailRecall {__version__}   /   {mode}\n")
+    print(f"FailRecall {__version__}   /   {mode}")
+    if encoding:
+        print(f"Log tokens ({encoding})   {s['raw_tokens']} -> {s['filtered_tokens']}   "
+              f"({s['savings_percent']:.2f}% saved)")
+    print()
     print(f"{'Case':<22}{'Tests':>9}{'Details':>10}{'Exit':>11}{'Bytes kept':>14}   Result")
     for row in rows:
         tests = f"{row.tests-len(row.lost_tests)}/{row.tests}"
@@ -99,7 +114,7 @@ def main(argv=None):
         else:
             print(f"failrecall: {message}", file=sys.stderr)
         return 2
-    report(mode, rows, args.json)
+    report(mode, rows, args.json, args.tokens)
     return 0 if all(row.passed for row in rows) else 1
 
 
