@@ -6,7 +6,9 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-356b98)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/License-MIT-298467)](LICENSE)
 
-FailRecall compresses pytest, Go and Node TAP failure logs locally. Run a test command with its exit code intact, shorten a saved log, or check how much evidence a filter kept. The base CLI has no runtime dependencies, model calls or background service.
+FailRecall compresses pytest, Go and Node TAP failure logs locally. It can automatically wrap test commands in Claude Code, Codex and OpenCode. The base CLI has no runtime dependencies, model calls or background service.
+
+[Agent setup](INTEGRATIONS.md) · [Open-source benchmark](benchmarks/v0.4/README.md) · [Download v0.4](https://github.com/tamurtariq/failrecall/releases/tag/v0.4.0)
 
 ## Try it
 
@@ -20,6 +22,20 @@ failrecall bench --runner node --compress --tokens
 ~~~
 
 The benchmark creates failing test programs in temporary folders and checks their output. The example requires Node 24. The tokens extra is optional for ordinary compression.
+
+## Automatic integration
+
+From a trusted project root, choose the CLI you use. Install FailRecall on that agent’s PATH first.
+
+~~~shell
+failrecall integrate install claude
+failrecall integrate install codex
+failrecall integrate install opencode
+~~~
+
+Restart the agent and review the new hook or plugin. Codex requires approval through `/hooks`. Run `failrecall integrate status claude` to inspect project configuration or `failrecall integrate remove claude` to remove it. Substitute the corresponding agent name. [Supported commands, trust and test status](INTEGRATIONS.md).
+
+## Manual commands
 
 ~~~shell
 failrecall run -- python -m pytest -q --tb=short
@@ -43,6 +59,18 @@ FAIL    example.invalid/cart
 Use `run` for finite commands. It buffers combined stdout and stderr and returns the child status. On POSIX a signal maps to 128 plus its number. Use `compress` for files or stdin. A successful filter exits 0 even if the log describes failures. A shell pipeline can hide the original test status.
 
 ## How much did we save?
+
+On [six upstream regressions across four repositories](benchmarks/v0.4/README.md), FailRecall reduced **9,975 → 3,611 log tokens** (63.8%) and kept all 28 checked failure names and 49 message occurrences. One nested Node report dominated the total. Excluding it, savings were 33.1%. RTK's runner-specific commands used 811 tokens overall, preserving the Python and Go markers. Its generic test wrapper showed only totals and a recall pointer for the two Node failures.
+
+| Direct CLI input, six logs per request | Raw | FailRecall | RTK wrappers | FailRecall savings vs raw |
+| --- | ---: | ---: | ---: | ---: |
+| Claude Code | 22,048 | 11,917 | 7,500 | 45.95% |
+| Codex CLI | 25,714 | 19,350 | 16,508 | 24.75% |
+| OpenCode | 11,889 | 5,523 | 2,681 | 53.55% |
+
+These are single-turn measurements including cached input. We passed each variant to the CLI over stdin and measured agent hook execution separately. Claude Code and OpenCode passed automatic command tests. Codex passed its offline contract. Windows shell provisioning blocked its live command test. No billing or multi-turn savings are inferred.
+
+### Earlier synthetic comparison with v0.3
 
 On [12 recorded synthetic failures](benchmarks/v0.3/README.md), FailRecall reduced 3,875 log tokens to **876** and retained all 21 expected names and 27 messages. RTK OSS 1.4.0's generic `rtk log` reduced the same inputs to 1,072 tokens and retained 14 names and 20 messages. Runner-specific results are reported separately.
 

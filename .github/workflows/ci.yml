@@ -52,6 +52,8 @@ jobs:
         shell: bash
       - name: Verify exit codes and benchmark totals
         run: python tests/contract.py
+      - name: Verify installed agent hook contracts offline
+        run: python -m tests.hook_contract
 
   required:
     name: FailRecall CI

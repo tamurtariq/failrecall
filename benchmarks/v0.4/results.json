@@ -1,0 +1,259 @@
+{
+  "encoding": "o200k_base",
+  "cases": [
+    {
+      "case": "bucket",
+      "repository": "more-itertools/more-itertools",
+      "commit": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 148,
+      "names": 1,
+      "messages": 1,
+      "filters": {
+        "failrecall": {
+          "tokens": 123,
+          "names": 1,
+          "messages": 1
+        },
+        "rtk-log": {
+          "tokens": 95,
+          "names": 1,
+          "messages": 1
+        },
+        "rtk-pipe": {
+          "tokens": 125,
+          "names": 1,
+          "messages": 1
+        },
+        "baseline": {
+          "tokens": 123,
+          "names": 1,
+          "messages": 1
+        },
+        "rtk-native": {
+          "tokens": 119,
+          "names": 1,
+          "messages": 1,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 123,
+          "names": 1,
+          "messages": 1,
+          "exit": 1
+        }
+      }
+    },
+    {
+      "case": "exceptions",
+      "repository": "more-itertools/more-itertools",
+      "commit": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 627,
+      "names": 4,
+      "messages": 4,
+      "filters": {
+        "failrecall": {
+          "tokens": 567,
+          "names": 4,
+          "messages": 4
+        },
+        "rtk-log": {
+          "tokens": 249,
+          "names": 1,
+          "messages": 3
+        },
+        "rtk-pipe": {
+          "tokens": 384,
+          "names": 4,
+          "messages": 4
+        },
+        "baseline": {
+          "tokens": 567,
+          "names": 4,
+          "messages": 4
+        },
+        "rtk-native": {
+          "tokens": 303,
+          "names": 4,
+          "messages": 4,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 567,
+          "names": 4,
+          "messages": 4,
+          "exit": 1
+        }
+      }
+    },
+    {
+      "case": "bytes",
+      "repository": "dustin/go-humanize",
+      "commit": "71f653b2f435ca3898cffe7097697aa59227a87e",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 333,
+      "names": 1,
+      "messages": 4,
+      "filters": {
+        "failrecall": {
+          "tokens": 153,
+          "names": 1,
+          "messages": 4
+        },
+        "rtk-log": {
+          "tokens": 123,
+          "names": 0,
+          "messages": 0
+        },
+        "rtk-pipe": {
+          "tokens": 333,
+          "names": 1,
+          "messages": 4
+        },
+        "baseline": {
+          "tokens": 307,
+          "names": 1,
+          "messages": 4
+        },
+        "rtk-native": {
+          "tokens": 183,
+          "names": 1,
+          "messages": 4,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 153,
+          "names": 1,
+          "messages": 4,
+          "exit": 1
+        }
+      }
+    },
+    {
+      "case": "micro",
+      "repository": "dustin/go-humanize",
+      "commit": "d02cffb61101b0ade0441980df6caac451df52a5",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 171,
+      "names": 1,
+      "messages": 2,
+      "filters": {
+        "failrecall": {
+          "tokens": 62,
+          "names": 1,
+          "messages": 2
+        },
+        "rtk-log": {
+          "tokens": 72,
+          "names": 0,
+          "messages": 0
+        },
+        "rtk-pipe": {
+          "tokens": 171,
+          "names": 1,
+          "messages": 2
+        },
+        "baseline": {
+          "tokens": 146,
+          "names": 1,
+          "messages": 2
+        },
+        "rtk-native": {
+          "tokens": 92,
+          "names": 1,
+          "messages": 2,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 62,
+          "names": 1,
+          "messages": 2,
+          "exit": 1
+        }
+      }
+    },
+    {
+      "case": "plugin",
+      "repository": "fastify/fastify-plugin",
+      "commit": "7ba9af53e3c400588e844f9f2e497a9b069759cc",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 302,
+      "names": 1,
+      "messages": 3,
+      "filters": {
+        "failrecall": {
+          "tokens": 153,
+          "names": 1,
+          "messages": 3
+        },
+        "rtk-log": {
+          "tokens": 87,
+          "names": 1,
+          "messages": 0
+        },
+        "baseline": {
+          "tokens": 153,
+          "names": 1,
+          "messages": 3
+        },
+        "rtk-native": {
+          "tokens": 56,
+          "names": 0,
+          "messages": 0,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 153,
+          "names": 1,
+          "messages": 3,
+          "exit": 1
+        }
+      }
+    },
+    {
+      "case": "media",
+      "repository": "fastify/fast-content-type-parse",
+      "commit": "3bd7cfe2bf1efcd4a466270878e05c22ff685706",
+      "control_exit": 0,
+      "regression_exit": 1,
+      "tokens": 8394,
+      "names": 20,
+      "messages": 35,
+      "filters": {
+        "failrecall": {
+          "tokens": 2553,
+          "names": 20,
+          "messages": 35
+        },
+        "rtk-log": {
+          "tokens": 178,
+          "names": 1,
+          "messages": 5
+        },
+        "baseline": {
+          "tokens": 8339,
+          "names": 20,
+          "messages": 35
+        },
+        "rtk-native": {
+          "tokens": 58,
+          "names": 0,
+          "messages": 0,
+          "exit": 1
+        },
+        "failrecall-run": {
+          "tokens": 2553,
+          "names": 20,
+          "messages": 35,
+          "exit": 1
+        }
+      }
+    }
+  ]
+}
