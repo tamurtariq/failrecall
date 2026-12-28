@@ -47,6 +47,8 @@ jobs:
         run: |
           failrecall demo --case pairs --tokens
           failrecall bench --tokens
+          failrecall bench --compress --tokens
+          failrecall bench --tokens --wrapper failrecall run --
         shell: bash
       - name: Verify exit codes and benchmark totals
         run: python tests/contract.py

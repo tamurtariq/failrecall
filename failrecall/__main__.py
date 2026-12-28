@@ -7,15 +7,23 @@ import sys
 
 from . import __version__
 from .bench import bench
+from .compress import compress, run
 from .fixtures import RUNNERS, make_case
 from .scoring import Evidence, score, summarize
 
 
 def parser():
     cli = argparse.ArgumentParser(prog="failrecall",
-        description="Check what evidence survives test output filtering.")
+        description="Compress failing test logs and check which evidence survives.")
     cli.add_argument("--version", action="version", version=__version__)
     commands = cli.add_subparsers(dest="command", required=True)
+    safety = argparse.ArgumentParser(add_help=False)
+    safety.add_argument("--keep", action="append", default=[], metavar="TEXT",
+                        help="fall back to the original log if this text loses occurrences")
+    compact = commands.add_parser("compress", parents=[safety], help="shorten a file or stdin")
+    compact.add_argument("path", type=Path, nargs="?", help="read a file instead of stdin")
+    wrap = commands.add_parser("run", parents=[safety], help="compress command output and keep its exit code")
+    wrap.add_argument("argv", nargs=argparse.REMAINDER, help="-- PROGRAM ARG ...")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true", help="print a machine-readable report")
     common.add_argument("--tokens", nargs="?", const="o200k_base",
@@ -34,6 +42,7 @@ def parser():
     live = commands.add_parser("bench", parents=[common], help="run intentionally failing fixtures")
     live.add_argument("--runner", choices=(*RUNNERS, "all"), default="all")
     modes = live.add_mutually_exclusive_group()
+    modes.add_argument("--compress", action="store_true", help="score the built-in compressor")
     modes.add_argument("--tail", type=int, metavar="N", help="retain the last N lines")
     modes.add_argument("--filter", nargs=argparse.REMAINDER, metavar="PROGRAM",
                        help="pipe combined log to this command (must be last)")
@@ -66,7 +75,10 @@ def evaluate(args):
     mode = "wrapper" if args.wrapper else "filter" if args.filter else "control"
     if args.tail:
         mode = f"tail-{args.tail}"
-    return mode, bench(runners, args.tail, args.filter, args.wrapper, args.tokens)
+    if args.compress:
+        mode = "compress"
+    return mode, bench(runners, args.tail, args.filter, args.wrapper, args.tokens,
+                       compact=args.compress)
 
 
 def report(mode, rows, as_json, encoding=None):
@@ -101,15 +113,33 @@ def report(mode, rows, as_json, encoding=None):
         print("Exit codes were not compared.")
 
 
+def parse_cli(argv):
+    # argparse consumes a nested '--' even for an optional REMAINDER argument.
+    # Parse the executable alone, then pass the rest to the program verbatim.
+    if argv[:1] == ["bench"]:
+        for index, flag in enumerate(argv):
+            if flag in ("--wrapper", "--filter") and index + 1 < len(argv):
+                args = parser().parse_args(argv[:index + 2])
+                getattr(args, flag[2:]).extend(argv[index + 2:])
+                return args
+    return parser().parse_args(argv)
+
+
 def main(argv=None):
-    args = parser().parse_args(argv)
+    args = parse_cli(list(sys.argv[1:] if argv is None else argv))
     try:
+        if args.command == "compress":
+            raw = args.path.read_bytes() if args.path else sys.stdin.buffer.read()
+            sys.stdout.buffer.write(compress(raw, args.keep))
+            return 0
+        if args.command == "run":
+            return run(args.argv[1:] if args.argv[:1] == ["--"] else args.argv, args.keep)
         mode, rows = evaluate(args)
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         message = str(exc)
         if isinstance(exc, subprocess.TimeoutExpired):
             message = "command timed out after 90 seconds"
-        if args.json:
+        if getattr(args, "json", False):
             print(json.dumps({"error": message}))
         else:
             print(f"failrecall: {message}", file=sys.stderr)

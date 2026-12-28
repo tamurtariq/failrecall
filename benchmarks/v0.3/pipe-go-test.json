@@ -1,0 +1,77 @@
+{
+  "encoding": "o200k_base",
+  "summary": {
+    "raw_tokens": 769,
+    "filtered_tokens": 769,
+    "tokens_saved": 0,
+    "savings_percent": 0.0,
+    "cases": 4,
+    "passed": 4,
+    "tests_kept": 7,
+    "tests_total": 7,
+    "diagnostics_kept": 9,
+    "diagnostics_total": 9,
+    "exit_codes_compared": 0,
+    "exit_mismatches": 0,
+    "raw_bytes": 2366,
+    "filtered_bytes": 2366
+  },
+  "results": [
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 408,
+      "filtered_bytes": 408,
+      "raw_tokens": 130,
+      "filtered_tokens": 130,
+      "passed": true
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1632,
+      "filtered_bytes": 1632,
+      "raw_tokens": 543,
+      "filtered_tokens": 543,
+      "passed": true
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 152,
+      "filtered_bytes": 152,
+      "raw_tokens": 46,
+      "filtered_tokens": 46,
+      "passed": true
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 174,
+      "filtered_bytes": 174,
+      "raw_tokens": 50,
+      "filtered_tokens": 50,
+      "passed": true
+    }
+  ]
+}
