@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "mode": "wrapper",
+  "summary": {
+    "cases": 4,
+    "passed": 3,
+    "tests_kept": 7,
+    "tests_total": 7,
+    "diagnostics_kept": 8,
+    "diagnostics_total": 9,
+    "exit_codes_compared": 4,
+    "exit_mismatches": 0,
+    "raw_bytes": 2366,
+    "filtered_bytes": 990
+  },
+  "results": [
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 408,
+      "filtered_bytes": 431,
+      "passed": true
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 1632,
+      "filtered_bytes": 180,
+      "passed": true
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "storage quota exceeded"
+      ],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 152,
+      "filtered_bytes": 169,
+      "passed": false
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 174,
+      "filtered_bytes": 210,
+      "passed": true
+    }
+  ]
+}

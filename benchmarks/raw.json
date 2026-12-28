@@ -1,0 +1,162 @@
+{
+  "version": "0.1.0",
+  "mode": "control",
+  "summary": {
+    "cases": 12,
+    "passed": 12,
+    "tests_kept": 21,
+    "tests_total": 21,
+    "diagnostics_kept": 27,
+    "diagnostics_total": 27,
+    "exit_codes_compared": 12,
+    "exit_mismatches": 0,
+    "raw_bytes": 15541,
+    "filtered_bytes": 15541
+  },
+  "results": [
+    {
+      "name": "pytest/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 1341,
+      "filtered_bytes": 1341,
+      "passed": true
+    },
+    {
+      "name": "pytest/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 2227,
+      "filtered_bytes": 2227,
+      "passed": true
+    },
+    {
+      "name": "pytest/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 630,
+      "filtered_bytes": 630,
+      "passed": true
+    },
+    {
+      "name": "pytest/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 607,
+      "filtered_bytes": 607,
+      "passed": true
+    },
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 408,
+      "filtered_bytes": 408,
+      "passed": true
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 1632,
+      "filtered_bytes": 1632,
+      "passed": true
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 152,
+      "filtered_bytes": 152,
+      "passed": true
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 174,
+      "filtered_bytes": 174,
+      "passed": true
+    },
+    {
+      "name": "node/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 3799,
+      "filtered_bytes": 3799,
+      "passed": true
+    },
+    {
+      "name": "node/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 2636,
+      "filtered_bytes": 2636,
+      "passed": true
+    },
+    {
+      "name": "node/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 957,
+      "filtered_bytes": 957,
+      "passed": true
+    },
+    {
+      "name": "node/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": 1,
+      "filtered_exit": 1,
+      "raw_bytes": 978,
+      "filtered_bytes": 978,
+      "passed": true
+    }
+  ]
+}

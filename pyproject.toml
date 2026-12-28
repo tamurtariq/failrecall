@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "failrecall"
+version = "0.1.0"
+description = "Check whether filtered test logs preserve failure evidence and exit codes."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+failrecall = "failrecall.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/tamurtariq/failrecall"
+
+[tool.setuptools]
+packages = ["failrecall"]

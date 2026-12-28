@@ -1,0 +1,198 @@
+{
+  "version": "0.1.0",
+  "mode": "tail-5",
+  "summary": {
+    "cases": 12,
+    "passed": 5,
+    "tests_kept": 11,
+    "tests_total": 21,
+    "diagnostics_kept": 13,
+    "diagnostics_total": 27,
+    "exit_codes_compared": 0,
+    "exit_mismatches": 0,
+    "raw_bytes": 15542,
+    "filtered_bytes": 1753
+  },
+  "results": [
+    {
+      "name": "pytest/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1341,
+      "filtered_bytes": 302,
+      "passed": true
+    },
+    {
+      "name": "pytest/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 2227,
+      "filtered_bytes": 211,
+      "passed": true
+    },
+    {
+      "name": "pytest/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 630,
+      "filtered_bytes": 273,
+      "passed": true
+    },
+    {
+      "name": "pytest/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 607,
+      "filtered_bytes": 250,
+      "passed": true
+    },
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [
+        "TestSubtotal",
+        "TestRounding",
+        "TestCurrency"
+      ],
+      "lost_diagnostics": [
+        "expected 4200 cents",
+        "round half to even",
+        "expected CAD"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 408,
+      "filtered_bytes": 110,
+      "passed": false
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1632,
+      "filtered_bytes": 119,
+      "passed": true
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "storage quota exceeded"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 152,
+      "filtered_bytes": 108,
+      "passed": false
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "invalid postal code"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 174,
+      "filtered_bytes": 112,
+      "passed": false
+    },
+    {
+      "name": "node/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [
+        "check_subtotal",
+        "check_rounding",
+        "check_currency",
+        "check_discount"
+      ],
+      "lost_diagnostics": [
+        "expected 4200 cents",
+        "round half to even",
+        "expected CAD",
+        "coupon expired"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 3799,
+      "filtered_bytes": 67,
+      "passed": false
+    },
+    {
+      "name": "node/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [
+        "check_manifest"
+      ],
+      "lost_diagnostics": [
+        "unknown manifest version"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 2635,
+      "filtered_bytes": 67,
+      "passed": false
+    },
+    {
+      "name": "node/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [
+        "check_upload"
+      ],
+      "lost_diagnostics": [
+        "upload rejected",
+        "storage quota exceeded"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 958,
+      "filtered_bytes": 67,
+      "passed": false
+    },
+    {
+      "name": "node/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [
+        "check_profile"
+      ],
+      "lost_diagnostics": [
+        "invalid postal code",
+        "field billing.address.postcode"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 979,
+      "filtered_bytes": 67,
+      "passed": false
+    }
+  ]
+}

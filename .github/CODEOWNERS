@@ -1,0 +1,4 @@
+# Changes to automation, ownership and release metadata need maintainer review.
+/.github/ @tamurtariq
+/pyproject.toml @tamurtariq
+/SECURITY.md @tamurtariq

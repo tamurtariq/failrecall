@@ -1,0 +1,183 @@
+{
+  "version": "0.1.0",
+  "mode": "filter",
+  "summary": {
+    "cases": 12,
+    "passed": 6,
+    "tests_kept": 14,
+    "tests_total": 21,
+    "diagnostics_kept": 20,
+    "diagnostics_total": 27,
+    "exit_codes_compared": 0,
+    "exit_mismatches": 0,
+    "raw_bytes": 15542,
+    "filtered_bytes": 4684
+  },
+  "results": [
+    {
+      "name": "pytest/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1341,
+      "filtered_bytes": 1056,
+      "passed": true
+    },
+    {
+      "name": "pytest/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 2227,
+      "filtered_bytes": 589,
+      "passed": true
+    },
+    {
+      "name": "pytest/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "storage quota exceeded"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 630,
+      "filtered_bytes": 558,
+      "passed": false
+    },
+    {
+      "name": "pytest/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 607,
+      "filtered_bytes": 598,
+      "passed": true
+    },
+    {
+      "name": "go/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [
+        "TestRounding",
+        "TestCurrency",
+        "TestDiscount"
+      ],
+      "lost_diagnostics": [
+        "round half to even",
+        "expected CAD",
+        "coupon expired"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 408,
+      "filtered_bytes": 247,
+      "passed": false
+    },
+    {
+      "name": "go/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "unknown manifest version"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 1632,
+      "filtered_bytes": 205,
+      "passed": false
+    },
+    {
+      "name": "go/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 152,
+      "filtered_bytes": 153,
+      "passed": true
+    },
+    {
+      "name": "go/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 174,
+      "filtered_bytes": 175,
+      "passed": true
+    },
+    {
+      "name": "node/multiple",
+      "tests": 4,
+      "diagnostics": 4,
+      "lost_tests": [
+        "check_rounding",
+        "check_currency",
+        "check_discount"
+      ],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 3799,
+      "filtered_bytes": 353,
+      "passed": false
+    },
+    {
+      "name": "node/noisy",
+      "tests": 1,
+      "diagnostics": 1,
+      "lost_tests": [
+        "check_manifest"
+      ],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 2636,
+      "filtered_bytes": 250,
+      "passed": false
+    },
+    {
+      "name": "node/stderr",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 958,
+      "filtered_bytes": 257,
+      "passed": true
+    },
+    {
+      "name": "node/multiline",
+      "tests": 1,
+      "diagnostics": 2,
+      "lost_tests": [],
+      "lost_diagnostics": [
+        "invalid postal code",
+        "field billing.address.postcode"
+      ],
+      "raw_exit": null,
+      "filtered_exit": null,
+      "raw_bytes": 978,
+      "filtered_bytes": 243,
+      "passed": false
+    }
+  ]
+}

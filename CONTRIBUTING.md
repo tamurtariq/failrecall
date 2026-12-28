@@ -1,0 +1,21 @@
+# Contributing a regression case
+
+Use a feature branch or fork and submit a pull request into main. Include the runner and version, the exact command and a minimal synthetic example that reproduces the problem. Avoid private logs.
+
+## Local checks
+
+Use Python 3.11 or newer, Node 24 and Go 1.22 or newer. Run in a fresh virtual environment.
+
+~~~shell
+python -m pip install . pytest==8.4.2
+python -m unittest discover -v
+python tests/contract.py
+~~~
+
+The contract checks require raw controls to contain the declared evidence and a lossy filter to trigger exit 1. Invalid input must return 2. A new fixture should exercise a distinct failure mode. Update the expected counts with an explanation and include a test that would catch the regression.
+
+## Merge policy
+
+Main accepts squash merges through pull requests only. Update your branch with main, resolve review threads and obtain approval from an eligible reviewer. A new reviewable push dismisses stale approvals. Changes to ownership, automation or packaging need code owner review. The mandatory **FailRecall CI** job depends on passing Linux and Windows runs. Neither the repository owner nor a bot has a configured bypass. Authors cannot approve their own changes.
+
+Tests from forks may require a maintainer to review and approve the workflow run. CI uses read-only repository access and never requires a model token or third-party log filter.
