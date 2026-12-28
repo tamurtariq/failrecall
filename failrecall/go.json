@@ -1,0 +1,5 @@
+{
+  "raw": "--- FAIL: TestSubtotal (0.00s)\n    cart_test.go:5: expected 4200 cents\n--- FAIL: TestRounding (0.00s)\n    cart_test.go:9: round half to even\n--- FAIL: TestCurrency (0.00s)\n    cart_test.go:13: expected CAD\n--- FAIL: TestDiscount (0.00s)\n    cart_test.go:17: coupon expired\nFAIL\nexit status 1\nFAIL\texample.invalid/cart\t0.535s\n",
+  "log": "Log Summary\n   [error] 0 errors (0 unique)\n   [warn] 0 warnings (0 unique)\n   [info] 0 info messages\n   [other] 11 unclassified lines\n      --- FAIL: TestSubtotal (0.00s)\n          cart_test.go:5: expected 4200 cents\n      --- FAIL: TestRounding (0.00s)\n\n",
+  "pairs": "TestSubtotal: expected 4200 cents\nTestRounding: round half to even\nTestCurrency: expected CAD\nTestDiscount: coupon expired\n"
+}

@@ -7,7 +7,7 @@ Use a feature branch or fork and submit a pull request into main. Include the ru
 Use Python 3.11 or newer, Node 24 and Go 1.22 or newer. Run in a fresh virtual environment.
 
 ~~~shell
-python -m pip install . pytest==8.4.2
+python -m pip install ".[tokens]" pytest==8.4.2
 python -m unittest discover -v
 python tests/contract.py
 ~~~
