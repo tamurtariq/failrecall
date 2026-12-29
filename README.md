@@ -6,9 +6,11 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-356b98)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/License-MIT-298467)](LICENSE)
 
-FailRecall compresses pytest, Go and Node TAP failure logs locally. It can automatically wrap test commands in Claude Code, Codex and OpenCode. The base CLI has no runtime dependencies, model calls or background service.
+FailRecall compresses pytest, Go, Node TAP, Jest, Vitest, Cargo and Maven failure logs locally. It can automatically wrap test commands in Claude Code, Codex and OpenCode. The base CLI has no runtime dependencies, model calls or background service.
 
-[Agent setup](INTEGRATIONS.md) · [Open-source benchmark](benchmarks/v0.4/README.md) · [Download v0.4](https://github.com/tamurtariq/failrecall/releases/tag/v0.4.0)
+[Agent setup](INTEGRATIONS.md) · [Repair benchmark](benchmarks/v0.5/README.md) · [Download v0.5](https://github.com/tamurtariq/failrecall/releases/tag/v0.5.0)
+
+**v0.5 results** · Six upstream logs shrank from 9,975 to 3,233 tokens (67.6%). In a separate two-bug repair trial, total OpenCode input fell 4.0%. All six attempts passed the selected tests, including RTK with recovery. [See what we measured](benchmarks/v0.5/README.md).
 
 ## Try it
 
@@ -43,7 +45,11 @@ failrecall run -- go test -v ./...
 failrecall run -- node --test --test-reporter=tap
 failrecall compress full.log > shorter.log
 failrecall compress --keep "transaction 42" full.log
+failrecall compress --mode compact full.log
+failrecall run --mode standard -- cargo test
 ~~~
+
+The default `auto` mode shares identical stack frames that appear at least three times in reports of 4,096 bytes or more. The first occurrence carries a label like `[frame 1]`. Later references point back to it. `standard` disables references and `compact` tries them at any size. The output must shrink in bytes. Use `--keep` to protect repeated text.
 
 For example, the Go fixture that prints 100 progress lines becomes this output.
 
@@ -58,7 +64,7 @@ FAIL    example.invalid/cart
 
 Use `run` for finite commands. It buffers combined stdout and stderr and returns the child status. On POSIX a signal maps to 128 plus its number. Use `compress` for files or stdin. A successful filter exits 0 even if the log describes failures. A shell pipeline can hide the original test status.
 
-## How much did we save?
+## Earlier v0.4 measurements
 
 On [six upstream regressions across four repositories](benchmarks/v0.4/README.md), FailRecall reduced **9,975 → 3,611 log tokens** (63.8%) and kept all 28 checked failure names and 49 message occurrences. One nested Node report dominated the total. Excluding it, savings were 33.1%. RTK's runner-specific commands used 811 tokens overall, preserving the Python and Go markers. Its generic test wrapper showed only totals and a recall pointer for the two Node failures.
 

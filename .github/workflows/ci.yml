@@ -54,6 +54,9 @@ jobs:
         run: python tests/contract.py
       - name: Verify installed agent hook contracts offline
         run: python -m tests.hook_contract
+      - name: Check failure reports from Cargo and Maven
+        if: runner.os == 'Linux'
+        run: python -m tests.runners cargo maven
 
   required:
     name: FailRecall CI

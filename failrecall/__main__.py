@@ -24,6 +24,8 @@ def parser():
     event = commands.add_parser("hook", help="read one agent event from stdin")
     event.add_argument("agent", choices=FILES)
     safety = argparse.ArgumentParser(add_help=False)
+    safety.add_argument("--mode", choices=("auto", "standard", "compact"), default="auto",
+                        help="share repeated stack frames on large logs, never, or whenever smaller")
     safety.add_argument("--keep", action="append", default=[], metavar="TEXT",
                         help="fall back to the original log if this text loses occurrences")
     compact = commands.add_parser("compress", parents=[safety], help="shorten a file or stdin")
@@ -145,10 +147,10 @@ def main(argv=None):
             return 0
         if args.command == "compress":
             raw = args.path.read_bytes() if args.path else sys.stdin.buffer.read()
-            sys.stdout.buffer.write(compress(raw, args.keep))
+            sys.stdout.buffer.write(compress(raw, args.keep, args.mode))
             return 0
         if args.command == "run":
-            return run(args.argv[1:] if args.argv[:1] == ["--"] else args.argv, args.keep)
+            return run(args.argv[1:] if args.argv[:1] == ["--"] else args.argv, args.keep, args.mode)
         mode, rows = evaluate(args)
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         message = str(exc)
