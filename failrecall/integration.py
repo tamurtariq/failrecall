@@ -29,12 +29,25 @@ def rewrite(command):
         rest = parts[1:]
     elif parts[0] in ("python", "python3") and parts[1:3] == ["-m", "pytest"]:
         rest = parts[3:]
-    elif parts[:2] in (["go", "test"], ["node", "--test"]):
+    elif parts[:2] in (["go", "test"], ["node", "--test"], ["cargo", "test"],
+                       ["vitest", "run"], ["mvn", "test"]):
         rest = parts[2:]
+    elif parts[0] == "jest":
+        rest = parts[1:]
     else:
         return None
-    if any(p.partition("=")[0] in _SKIP or p.startswith(("--watch", "--inspect"))
+    if any(p.partition("=")[0] in _SKIP or p.startswith(("--watch", "--inspect",
+           "--message-format", "--reporter", "--outputFile", "--ui", "--debug"))
            for p in rest):
+        return None
+    if parts[0] == "mvn" and rest:
+        return None
+    if parts[0] in ("cargo", "jest", "vitest") and any(
+            p in ("--", "-f", "--config", "--manifest-path", "--no-run", "--listTests")
+            or p.startswith(("-D", "--config=", "--manifest-path=")) for p in rest):
+        return None
+    # Windows package manager shims are shell scripts, not native executables.
+    if os.name == "nt" and parts[0] in ("mvn", "jest", "vitest"):
         return None
     if parts[0] == "node":
         reporters = [p for p in rest if p.startswith("--test-reporter")]

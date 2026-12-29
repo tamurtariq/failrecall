@@ -142,8 +142,46 @@ def _tap(lines):
         yield line
 
 
-def compress(raw: bytes, keep=()) -> bytes:
+def _runner(lines):
+    """Identify human-readable runner reports by paired signatures."""
+    def has(pattern):
+        return any(re.fullmatch(pattern, line) for line in lines)
+
+    if has(r" *FAIL +.+") and has(r"Tests: +\d+ failed, .+"):
+        return r" *PASS +.+| *[✓✔] .+ \(\d+ ms\)|Time: +[\d.]+ s.*|Ran all test suites\."
+    if has(r" *FAIL +.+") and has(r" +Tests +\d+ failed.*"):
+        return r" *✓ .+ \d+ms| *Start at +[\d:]+| *Duration +[\d.]+[ms]+ .*"
+    if has(r"test result: FAILED\..*") and has(r"test \S+ \.\.\. FAILED"):
+        return r"test \S+ \.\.\. ok| *Finished .+ target\(s\) in [\d.]+s"
+    if has(r"\[INFO\] BUILD FAILURE") and has(r"\[ERROR\] Tests run: \d+, Failures: .*"):
+        return (r"\[INFO\] (?:-+|Building .+|Running \S+|Total time: +[\d.]+ s|"
+                r"Tests run: \d+, Failures: 0, Errors: 0, Skipped: 0.*)")
+
+
+def _share(lines):
+    """Reference only exact repeated frames. Keep every assertion and failure name in place."""
+    from collections import Counter
+    if any("[frame " in s for s in lines):
+        return lines
+    counts = Counter(s for s in lines if re.fullmatch(
+        r"\s*(?:at .+:\d+(?::\d+)?\)?|[\w.<>]+(?: \[as \w+\])? \(.+:\d+:\d+\))", s))
+    refs = {}
+    result = []
+    for line in lines:
+        if counts[line] >= 3 and len(line.strip()) >= 24:
+            if line not in refs:
+                refs[line] = f"[frame {len(refs)+1}]"
+                line += " " + refs[line]
+            else:
+                line = line[:len(line)-len(line.lstrip())] + refs[line]
+        result.append(line)
+    return result
+
+
+def compress(raw: bytes, keep=(), mode="auto") -> bytes:
     """Pass through unknown, binary, larger or protected-text-losing candidates."""
+    if mode not in ("auto", "standard", "compact"):
+        raise ValueError("unknown compression mode")
     if any(not marker.strip() for marker in keep):
         raise ValueError("--keep needs nonblank text")
     if b"\0" in raw:
@@ -159,9 +197,17 @@ def compress(raw: bytes, keep=()) -> bytes:
         transform = _go
     elif any(re.fullmatch(r"=+ (FAILURES|ERRORS) =+", s) for s in lines):
         transform = _pytest
+    elif pattern := _runner(lines):
+        def transform(report):
+            yield from (s for s in report if not re.fullmatch(pattern, s))
     else:
         return raw
-    result = "\n".join(transform(list(_counters(lines))))
+    report = list(transform(list(_counters(lines))))
+    result = "\n".join(report)
+    if mode == "compact" or (mode == "auto" and len(raw) >= 4096):
+        shared = "\n".join(_share(report))
+        if len(shared.encode()) < len(result.encode()):
+            result = shared
     candidate = result.encode("utf-8")
     if not result.strip() or len(candidate) >= len(raw):
         return raw
@@ -171,12 +217,12 @@ def compress(raw: bytes, keep=()) -> bytes:
     return candidate
 
 
-def run(argv, keep=()):
+def run(argv, keep=(), mode="auto"):
     """Run a finite command with combined output. Propagate its failure status."""
     if not argv:
         raise ValueError("run requires a command after --")
     if any(not marker.strip() for marker in keep):
         raise ValueError("--keep needs nonblank text")
     child = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
-    sys.stdout.buffer.write(compress(child.stdout, keep))
+    sys.stdout.buffer.write(compress(child.stdout, keep, mode))
     return child.returncode if child.returncode >= 0 else 128 - child.returncode

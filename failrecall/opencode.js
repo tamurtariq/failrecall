@@ -8,7 +8,7 @@ export default Plugin.define({
     const registration = await ctx.tool.hook("execute.before", event => {
       if (!["shell", "bash"].includes(event.tool) || typeof event.input?.command !== "string") return
       if (process.env.FAILRECALL_DISABLE === "1") return
-      if (!/^(?:python3? +\-m +pytest|pytest|go +test|node +--test)(?: |$)/.test(event.input.command)) return
+      if (!/^(?:python3? +\-m +pytest|pytest|go +test|node +--test|jest|vitest +run|cargo +test|mvn +test)(?: |$)/.test(event.input.command)) return
       const result = spawnSync("failrecall", ["hook", "opencode"], {
         input: JSON.stringify({
           hook_event_name: "PreToolUse", tool_name: "Bash",

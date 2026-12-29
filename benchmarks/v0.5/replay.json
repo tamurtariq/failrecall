@@ -1,0 +1,56 @@
+[
+  {
+    "case": "bucket",
+    "raw": 148,
+    "rtk_native_v04_run": 119,
+    "standard": 123,
+    "auto": 123,
+    "names_kept": 1,
+    "diagnostics_kept": 1
+  },
+  {
+    "case": "exceptions",
+    "raw": 627,
+    "rtk_native_v04_run": 303,
+    "standard": 567,
+    "auto": 567,
+    "names_kept": 4,
+    "diagnostics_kept": 4
+  },
+  {
+    "case": "bytes",
+    "raw": 333,
+    "rtk_native_v04_run": 183,
+    "standard": 153,
+    "auto": 153,
+    "names_kept": 1,
+    "diagnostics_kept": 4
+  },
+  {
+    "case": "micro",
+    "raw": 171,
+    "rtk_native_v04_run": 92,
+    "standard": 62,
+    "auto": 62,
+    "names_kept": 1,
+    "diagnostics_kept": 2
+  },
+  {
+    "case": "plugin",
+    "raw": 302,
+    "rtk_native_v04_run": 56,
+    "standard": 153,
+    "auto": 153,
+    "names_kept": 1,
+    "diagnostics_kept": 3
+  },
+  {
+    "case": "media",
+    "raw": 8394,
+    "rtk_native_v04_run": 58,
+    "standard": 2553,
+    "auto": 2175,
+    "names_kept": 20,
+    "diagnostics_kept": 35
+  }
+]

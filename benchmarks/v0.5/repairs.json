@@ -1,0 +1,230 @@
+[
+  {
+    "agent": "opencode",
+    "case": "plugin",
+    "mode": "rtk",
+    "recall": true,
+    "rerun_exit": 0,
+    "seconds": 37.27,
+    "turns": [
+      {
+        "input": 1891,
+        "output": 6,
+        "usage": {
+          "input": 1891,
+          "output": 6,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2439,
+        "output": 5,
+        "usage": {
+          "input": 2439,
+          "output": 5,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 4330,
+    "output": 11
+  },
+  {
+    "agent": "opencode",
+    "case": "plugin",
+    "mode": "raw",
+    "recall": false,
+    "rerun_exit": 0,
+    "seconds": 25.91,
+    "turns": [
+      {
+        "input": 2141,
+        "output": 29,
+        "usage": {
+          "input": 2141,
+          "output": 29,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2406,
+        "output": 5,
+        "usage": {
+          "input": 2406,
+          "output": 5,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 4547,
+    "output": 34
+  },
+  {
+    "agent": "opencode",
+    "case": "plugin",
+    "mode": "failrecall",
+    "recall": false,
+    "rerun_exit": 0,
+    "seconds": 28.06,
+    "turns": [
+      {
+        "input": 1994,
+        "output": 27,
+        "usage": {
+          "input": 1994,
+          "output": 27,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2256,
+        "output": 5,
+        "usage": {
+          "input": 2256,
+          "output": 5,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 4250,
+    "output": 32
+  },
+  {
+    "agent": "opencode",
+    "case": "bucket",
+    "mode": "failrecall",
+    "recall": false,
+    "rerun_exit": 0,
+    "seconds": 22.97,
+    "turns": [
+      {
+        "input": 1966,
+        "output": 37,
+        "usage": {
+          "input": 1966,
+          "output": 37,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2056,
+        "output": 9,
+        "usage": {
+          "input": 264,
+          "output": 9,
+          "reasoning": 15,
+          "cache": {
+            "read": 1792,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 4022,
+    "output": 46
+  },
+  {
+    "agent": "opencode",
+    "case": "bucket",
+    "mode": "raw",
+    "recall": false,
+    "rerun_exit": 0,
+    "seconds": 17.14,
+    "turns": [
+      {
+        "input": 1989,
+        "output": 37,
+        "usage": {
+          "input": 1989,
+          "output": 37,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2079,
+        "output": 9,
+        "usage": {
+          "input": 287,
+          "output": 9,
+          "reasoning": 25,
+          "cache": {
+            "read": 1792,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 4068,
+    "output": 46
+  },
+  {
+    "agent": "opencode",
+    "case": "bucket",
+    "mode": "rtk",
+    "recall": false,
+    "rerun_exit": 0,
+    "seconds": 19.06,
+    "turns": [
+      {
+        "input": 1952,
+        "output": 31,
+        "usage": {
+          "input": 1952,
+          "output": 31,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "input": 2037,
+        "output": 9,
+        "usage": {
+          "input": 245,
+          "output": 9,
+          "reasoning": 13,
+          "cache": {
+            "read": 1792,
+            "write": 0
+          }
+        }
+      }
+    ],
+    "input": 3989,
+    "output": 40
+  }
+]
